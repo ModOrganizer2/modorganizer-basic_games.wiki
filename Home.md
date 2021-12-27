@@ -30,6 +30,7 @@ Game List:
 * [Microsoft Flight Simulator (2020)](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Microsoft-Flight-Simulator-(2020))
 * [Mirror's Edge](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Mirror's-Edge)
 * [Monster Hunter: World](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Monster-Hunter:-World)
+* [Mount & Blade II: Bannerlord](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Mount-&-Blade-II:-Bannerlord)
 * [NieR: Automata](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-NieR:-Automata)
 * [No Man's Sky](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-No-Man's-Sky)
 * [S.T.A.L.K.E.R. Anomaly](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-S.T.A.L.K.E.R.-Anomaly)
