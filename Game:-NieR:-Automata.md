@@ -1,16 +1,16 @@
 [PCGamingWiki](https://www.pcgamingwiki.com/wiki/NieR:_Automata)
 
-# Setting up MO2 for modding NieR: Automata!
+## Setting up MO2 for modding NieR: Automata!
 
 Alright, so there's some sort of stupid bug in MO2/USVFS that requires a workaround. First, install the game, start up MO2, and set up an instance for NieR. When that's done, you want to create an empty mod in MO2 called "Vanilla files".  Go to your vanilla game folder and copy/move the entire game folder to this "Vanilla files" mod. Hit F5 to refresh MO2 and enable the mod.
 
 Yes, seriously.
 
-# Installing mods
+## Installing mods
 
 When in doubt, follow the instructions and mimic the outcome. If a mod tells you to install with NAMH, you can install with NAMH, see what it does, then uninstall with NAMH and do the same thing in MO2. Eventually the plugin should (hopefully) be updated to do more of this automatically.
 
-## Example: [Reincarnation 2B Outfit](https://www.nexusmods.com/nierautomata/mods/168?tab=files)
+### Example: [Reincarnation 2B Outfit](https://www.nexusmods.com/nierautomata/mods/168?tab=files)
 
 Trying to install this mod with MO2 will pop up this window.
 
