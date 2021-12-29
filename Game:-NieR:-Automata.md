@@ -2,7 +2,7 @@
 
 ## Setting up MO2 for modding NieR: Automata!
 
-Alright, so there's some sort of bug in MO2/USVFS that requires a workaround. First, install the game, start up MO2, and set up an instance for NieR. When that's done, you want to create an empty mod in MO2 called "Vanilla files".  Go to your vanilla game folder and copy/move the entire game folder to this "Vanilla files" mod. Hit F5 to refresh MO2 and enable the mod.
+Alright, so there's some sort of bug in MO2/USVFS that requires a workaround. First, install the game, start up MO2, and set up an instance for NieR. When that's done, you want to create an empty mod in MO2 called "Vanilla files".  Go to your vanilla game folder and copy/move the entire data folder to this "Vanilla files" mod. Hit F5 to refresh MO2 and enable the mod.
 
 Yes, seriously.
 
