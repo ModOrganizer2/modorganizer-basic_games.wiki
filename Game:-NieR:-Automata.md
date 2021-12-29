@@ -1,7 +1,7 @@
 [PCGamingWiki](https://www.pcgamingwiki.com/wiki/NieR:_Automata)
 
-**Do not install FAR with MO2!**
-**Do not install FAR with MO2!**
+**Do not install FAR with MO2!**  
+**Do not install FAR with MO2!**  
 **Do not install FAR with MO2!**
 
 ## Setting up MO2 for modding NieR: Automata!
