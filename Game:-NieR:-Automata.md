@@ -8,9 +8,17 @@ Yes, seriously.
 
 ## Installing mods
 
+### Use NAMH
+
+[Nier Automata Mod Helper](https://www.nexusmods.com/nierautomata/mods/140). Yeah, this is a bit of a shortcut while the MO2 plugin is worked on. You can download NAMH, add it as an executable in MO2, run NAMH through MO2, and then install mods through NAMH. Close NAMH and your new mod will show up in the overwrite mod! Right-click the overwrite mod > Create mod. Give the mod a name. Enable it. Profit!
+
+It's a bit of a roundabout way of doing things and the mod won't have the proper stuff to check for updates unless you manually edit them. And... other stuff. But it works! You can also do this to figure out how to install a mod for the manual way.
+
+### The manual way
+
 When in doubt, follow the instructions and mimic the outcome. If a mod tells you to install with NAMH, you can install with NAMH, see what it does, then uninstall with NAMH and do the same thing in MO2. Eventually the plugin should (hopefully) be updated to do more of this automatically.
 
-### Example: [Reincarnation 2B Outfit](https://www.nexusmods.com/nierautomata/mods/168?tab=files)
+#### Example: [Reincarnation 2B Outfit](https://www.nexusmods.com/nierautomata/mods/168?tab=files)
 
 Trying to install this mod with MO2 will pop up this window.
 
