@@ -13,6 +13,7 @@ Game List:
 * [Assetto Corsa](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Assetto-Corsa)
 * [Black & White 2](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Black-&-White-2)
 * [Blade & Sorcery](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Blade-&-Sorcery)
+* [Control](../Game:-Control)
 * [Cyberpunk 2077](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Cyberpunk-2077)
 * [Daggerfall Unity](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Daggerfall-Unity)
 * [Dark Messiah of Might & Magic](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Dark-Messiah-of-Might-&-Magic)
