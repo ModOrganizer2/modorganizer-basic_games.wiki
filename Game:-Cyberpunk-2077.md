@@ -35,7 +35,7 @@ To use both Red4ext and CET:
 
 ### WIP: support plugin upgrade
 A better support plugin is still work in progress:
-- Cyberpunk support plugin  with auto mod installation etc: [Pull request #105](../../pull/105) might be moved to extra plugin
+- Cyberpunk support plugin  with auto mod installation etc: [Pull request #105](../pull/105) might be moved to extra plugin
 - CET has an [open PR for a USVFS compatibility fix](/maximegmd/CyberEngineTweaks/pull/877)
 
 
