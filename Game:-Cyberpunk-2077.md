@@ -2,34 +2,41 @@
 
 ## Current state
 
-Official Cyberpunk 2077 support will be dropped from Mod Organizer!
+Many mods for Cyberpunk are **not** compatible with Mod Organizers virtual file system (USVFS).
 
-Most mods (mod frameworks) for Cyberpunk are **not** compatible with Mod Organizers virtual file system (USVFS).
+### Compatiblity of mods / frameworks
 
-Compatible:
-- archive mods
-- [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511) (`.reds`)
+| Mod type / framework                                                          | Mod files  | USVFS support                     | [RootBuilder](https://kezyma.github.io/?p=rootbuilder) |
+| ----------------------------------------------------------------------------- | ---------- | --------------------------------- | ------------------------------------------------------ |
+| archive                                                                       | `.archive` | :heavy_check_mark:                |
+| [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511)                | `.reds`    | :heavy_check_mark:                |
+| [Red4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380)                  | `.dll`     | :x: framew. / :heavy_check_mark: mods* | :heavy_check_mark: framework                                    |
+| [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) | `.lua`     | :x:                               | :x: / (:heavy_check_mark: copy*)                    |
+| [RedMod](https://www.cyberpunk.net/en/modding-support)                        | `mods/*`   | :x:                               | :x:                                                    |
 
-Not compatible (even with force load libraries):
-- [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) (`bin/x64/version.dll`): game loads without CET
-- [Red4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380) (`bin/x64/winmm.dll`): crashes game, corrupts `r6/cache/final.redscripts`!  
-  It compiles script files into game root (overwriting `final.redscripts`), which does also not get catched by USVFS.
-- [RedMod](https://www.cyberpunk.net/en/modding-support): needs to precompile script files into game root (before game launch) - same as Red4ext
+\* Notes:
+- [Red4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380): Only framework needs `.dll` files copied / hard linked, dependent mods work with USVFS.
+  - [RootBuilder](https://kezyma.github.io/?p=rootbuilder): hard link or copy mode, only `bin/x64/winmm.dll` and `red4ext/RED4ext.dll` have to be moved to `root`
+- [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107): Not compatible with USVFS, see [CET issue / PR](/maximegmd/CyberEngineTweaks/pull/877) for details.
+  - works only if CET and all dependent mods are copied into game root (UVFS must not prevent writes here)
+  - RootBuilder: copy mode, with CET & mods placed in `root`
+-  [RedMod](https://www.cyberpunk.net/en/modding-support): requires precompilation of script files before game launch
 
-## Workaround
-Copying or hard linking mod data into game root via RootBuilder:
+### Workarounds
+To use both Red4ext and CET:
+- RootBuilder config:
+  - Mode: `Copy`
+  - Exclusions: `archive/pc/content,setup_redlauncher.exe,tools`
+  - Check `Backup`, `Cache`, `Autobuild` and `Redirect`
+- Red4ext installation: only `bin/x64/winmm.dll` and `red4ext/RED4ext.dll` have to be moved to `root`
+- Mod installation:
+  - for CET framework and mods: move everything into `root` folder
+  - other mods can be installed normally
 
-### Manual
-Minimal changes to still use Cyberpunk with MO:
-- use `archive` as game data path (instead of the game root)
-  - mods with `archive` folder need to be unpacked (e.g. during mod installation)
-- using [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to either copy all files into game root or create hard links only (still WIP, not in latest release)
-  - move all other folders & files into `root` folder for RootBuilder
-
-### Alternative (WIP)
-- Wait for third party Cyberpunk support plugin ([Pull request #105](../../pull/105) will not be merged and moved to extra plugin).  
-  It will setup RootBuilder + auto mod installation etc.
-- For hard links (instead of copying): wait for RootBuilder update ([PR](/Kezyma/ModOrganizer-Plugins/pull/13)).
+### WIP: support plugin upgrade
+A better support plugin is still work in progress:
+- Cyberpunk support plugin  with auto mod installation etc: [Pull request #105](../../pull/105) might be moved to extra plugin
+- CET has an [open PR for a USVFS compatibility fix](/maximegmd/CyberEngineTweaks/pull/877)
 
 
 ## Version Changelog:
