@@ -115,7 +115,7 @@ Cyberpunk v1.x, CET &le;1.26:
 ### WIP: support plugin upgrade
 
 An update to MOs Cyberpunk support plugin is work in progress:  
-Cyberpunk support plugin with auto mod installation etc: [Pull request #105](../pull/105)
+Cyberpunk support plugin with auto mod installation etc: [Pull request #105](../../pull/105)
 
 
 ## Version Changelog:
