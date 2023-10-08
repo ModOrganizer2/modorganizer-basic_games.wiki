@@ -97,7 +97,7 @@ Cyberpunk v2.01, CET &ge;1.27:
 - only (all files) from CET framework itself need to be in `root`
 - CET mods can be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/`)
 - RootBuilder config:
-  - Mode: `USVFS + Links` / `Links`<sup>[[1]](#f_links)</sup> / `Copy`
+  - Mode: `Links`<sup>[[1]](#f_links)</sup> / `Copy` (not `USVFS`!)
   - Exclusions: `archive/pc/content,setup_redlauncher.exe,tools`
   - (Link extensions: `dll,exe`)
   - Check `Backup`, `Cache`, `Autobuild` and `Redirect`
