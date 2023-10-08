@@ -2,14 +2,26 @@
 
 ## Current state
 
-Not all Cyberpunk mods are directly compatible with Mod Organizers virtual file system (USVFS).
+With the new Cyberpunk version 2.01 and Cyberpunk Engine Tweaks (CET) upgrade v1.27, most mods (except for REDmod) are now compatible with Mod Organizers virtual file system (USVFS), when installing CET and Red4ext in game root directly (or with [RootBuilder](https://kezyma.github.io/?p=rootbuilder)).  
+Earlier versions with CET &leq; 1.26 are **not** compatible!
+
+### WIP: support plugin upgrade
+
+An update to MOs Cyberpunk support plugin is work in progress:  
+Cyberpunk support plugin with auto mod installation etc: [Pull request #105](../pull/105)
+
+A test release for MOD Organizer 2.5 beta 12 can be downloaded here: [Cyberpunk support plugin v2.0 Test release](/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-plugin-v2.0-pre)
+
+See [Framework installation](#framework-installation) below for the correct setup.
+
+## Details
 
 In the following "`root`" refers either to game root (install) folder or the `root` folder in mods when using [RootBuilder](https://kezyma.github.io/?p=rootbuilder).
 
 
 ### Compatiblity of mods / frameworks
 
-<table style="empty-cells: hide">
+<table>
     <thead>
         <tr>
             <th colspan="2"></th>
@@ -42,16 +54,16 @@ In the following "`root`" refers either to game root (install) folder or the `ro
         <tr>
             <td><a href="https://www.nexusmods.com/cyberpunk2077/mods/2380">Red4ext</a></td>
             <td><code>.dll</code></td>
-            <td>❌</td>
+            <td>❌*</td>
             <td>✔️*</td>
-            <td>✔️ framework</td>
+            <td>✔️ framework only</td>
         </tr>
         <tr>
             <td><a href="https://www.nexusmods.com/cyberpunk2077/mods/107">Cyber Engine Tweaks (CET)</a></td>
             <td><code>.lua</code></td>
-            <td>❌</td>
+            <td>❌*</td>
             <td>❌ 1.26 / ✔️ 1.27 *</td>
-            <td>✔️*</td>
+            <td>✔️* see below</td>
         </tr>
         <tr>
             <td><a href="https://www.cyberpunk.net/en/modding-support">RedMod</a></td>
@@ -75,47 +87,56 @@ In the following "`root`" refers either to game root (install) folder or the `ro
 \* Remarks:  
 
 - [Red4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380): Only the framework (2 `.dll` files) need to be copied / hard linked to root, dependent mods work with USVFS then.
-  - copy or hard link Red4ext framework (`bin/x64/winmm.dll` and `red4ext/RED4ext.dll`) to `root`
+  - copy or hard link Red4ext framework to `root`
 - [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107):
-  - Cyberpunk v2.01, CET &ge;1.27: only CET framework needs to be copies / hard linked into root (all files), mods work with USVFS.
+  - Cyberpunk v2.01, CET &ge;1.27: only CET framework needs to be copies / hard linked into `root` (all files), mods work with USVFS.
   - Cyberpunk v1.x, CET &le;1.26: is not compatible with USVFS, see [CET issue / PR](/maximegmd/CyberEngineTweaks/pull/877) for details.
-- [RedMod](https://www.cyberpunk.net/en/modding-support): requires precompilation of script files before game launch
+- [RedMod](https://www.cyberpunk.net/en/modding-support): requires precompilation of script files into game root before game launch, not compatible.
 - [RootBuilder](https://kezyma.github.io/?p=rootbuilder) can be used to automate hard linking / coping into `root`
   - just place the Red4ext & CET framework files in MO2 in under the folder `root`
 
 
-### Workarounds and RootBuilder config
+### Framework installation
 
-- Red4ext installation: place framework (`bin/x64/winmm.dll` and `red4ext/RED4ext.dll`) into `root`
-    ```
-    root/
-        x64/winmm.dll
-        red4ext/RED4ext.dll
-    ```
+**Red4ext** installation: place framework (the `.dll` files) into `root`
+```
+root/
+├── bin/x64/winmm.dll
+└── red4ext/RED4ext.dll
+```
 
-Cyberpunk v2.01, CET &ge;1.27:
-- only (all files) from CET framework itself need to be in `root`
-- CET mods can be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/`)
-- RootBuilder config:
-  - Mode: `Links`<sup>[[1]](#f_links)</sup> / `Copy` (not `USVFS`!)
+Cyberpunk v2.01, **CET** &ge;1.27:
+Install CET framework itself into `root`, like this:
+```
+root/
+└── bin/x64/
+    ├── plugins/
+    │   ├── cyber_engine_tweaks/
+    │   │   ├── fonts/
+    │   │   ├── scripts/
+    │   │   └── tweakdb/
+    │   └── cyber_engine_tweaks.asi
+    ├── global.ini
+    └── version.dll
+```
+CET mods can then be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/`)
+
+### RootBuilder config
+You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the files from mod folder `root` into game install dir:
+  - Mode: `Links` or `Copy`
+    - `USVFS` and `USVFS + Links` do **not** work!
+    - `Links` = hard links only mode is available with RootBuilder &ge;4.5  
+    - hard links do not consume extra space on disk, but work only on same drive
   - Exclusions: `archive/pc/content,setup_redlauncher.exe,tools`
-  - (Link extensions: `dll,exe`)
   - Check `Backup`, `Cache`, `Autobuild` and `Redirect`
 
-Cyberpunk v1.x, CET &le;1.26:
-- all files from CET framework and CET mods need to be in `root`
-- RootBuilder config:
-  - Mode: `Links`<sup>[[1]](#f_links)</sup> / `Copy` (not `USVFS`!)
-  - Exclusions: `archive/pc/content,setup_redlauncher.exe,tools`
-  - Check `Backup`, `Cache`, `Autobuild` and `Redirect`
+### Workaround for Cyberpunk v1.x, CET &le;1.26:
+CET v1.26 is **not** compatible with USVFS!
 
-<a name="f_links">1</a>: `Links` = hard links only mode is available with RootBuilder &ge;4.5
-
-
-### WIP: support plugin upgrade
-
-An update to MOs Cyberpunk support plugin is work in progress:  
-Cyberpunk support plugin with auto mod installation etc: [Pull request #105](../pull/105)
+If you still want to use MO, you can try the following:
+Put at least all files from CET framework and CET mods in `root`.  
+If that does not work, last resort is to put everything into `root`, except for `archive` mods (biggest files).  
+You an use the same RootBuilder config as above.
 
 
 ## Version Changelog:
