@@ -2,7 +2,9 @@
 
 ## Current state
 
-With the new Cyberpunk version 2.01 and Cyberpunk Engine Tweaks (CET) upgrade v1.27, most mods (except for REDmod) are now compatible with Mod Organizers virtual file system (USVFS), when installing CET and Red4ext in game root directly (or with [RootBuilder](https://kezyma.github.io/?p=rootbuilder)).  
+With the new Cyberpunk v2.01 patch and Cyberpunk Engine Tweaks (CET) upgrade v1.27, most mods (except for REDmod) are now compatible with Mod Organizers virtual file system (USVFS).  
+See [Details](#details) below.
+
 Earlier versions with CET &leq; 1.26 are **not** compatible!
 
 ### WIP: support plugin upgrade
@@ -52,7 +54,7 @@ In the following "`root`" refers either to game root (install) folder or the `ro
             <td></td>
         </tr>
         <tr>
-            <td><a href="https://www.nexusmods.com/cyberpunk2077/mods/2380">Red4ext</a></td>
+            <td><a href="https://www.nexusmods.com/cyberpunk2077/mods/2380">RED4ext</a></td>
             <td><code>.dll</code></td>
             <td>❌*</td>
             <td>✔️*</td>
@@ -79,14 +81,14 @@ In the following "`root`" refers either to game root (install) folder or the `ro
 | ----------------------------------------------------------------------------- | ---------- | -------------------------- | ------------------------------------ | ------------------------------------------------------------------------- |
 | archive                                                                       | `.archive` | &ndash;                         | :heavy_check_mark:                   |
 | [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511)                | `.reds`    | :heavy_check_mark:         | :heavy_check_mark:                   |
-| [Red4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380)                  | `.dll`     | :x:                        | :heavy_check_mark:*                  | :heavy_check_mark: framework                                              |
+| [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380)                  | `.dll`     | :x:                        | :heavy_check_mark:*                  | :heavy_check_mark: framework                                              |
 | [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) | `.lua`     | :x:                        | :x: 1.26 / :heavy_check_mark: 1.27 * | :heavy_check_mark:*                                                       |
 | [RedMod](https://www.cyberpunk.net/en/modding-support)                        | `mods/*`   | :x:                        | :x:                                  | :x:                                                                       |
 -->
 
 \* Remarks:  
 
-- [Red4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380): Only the framework (2 `.dll` files) need to be copied / hard linked to root, dependent mods work with USVFS then.
+- [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380): Only the framework (2 `.dll` files) need to be copied / hard linked to root, dependent mods work with USVFS then.
   - copy or hard link Red4ext framework to `root`
 - [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107):
   - Cyberpunk v2.01, CET &ge;1.27: only CET framework needs to be copies / hard linked into `root` (all files), mods work with USVFS.
@@ -98,12 +100,13 @@ In the following "`root`" refers either to game root (install) folder or the `ro
 
 ### Framework installation
 
-**Red4ext** installation: place framework (the `.dll` files) into `root`
+**RED4ext** installation: place framework (the `.dll` files) into `root`
 ```
 root/
 ├── bin/x64/winmm.dll
 └── red4ext/RED4ext.dll
 ```
+RED4ext mods can then be installed normally in MO2 and work with USVFS (`red4ext/plugins/*`)
 
 Cyberpunk v2.01, **CET** &ge;1.27:
 Install CET framework itself into `root`, like this:
@@ -119,7 +122,7 @@ root/
     ├── global.ini
     └── version.dll
 ```
-CET mods can then be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/`)
+CET mods can then be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/*`)
 
 ### RootBuilder config
 You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the files from mod folder `root` into game install dir:
@@ -136,7 +139,7 @@ CET v1.26 is **not** compatible with USVFS!
 If you still want to use MO, you can try the following:
 Put at least all files from CET framework and CET mods in `root`.  
 If that does not work, last resort is to put everything into `root`, except for `archive` mods (biggest files).  
-You an use the same RootBuilder config as above.
+You can use the same RootBuilder config as above.
 
 
 ## Version Changelog:
