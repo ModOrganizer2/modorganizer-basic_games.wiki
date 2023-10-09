@@ -28,7 +28,7 @@ In the following "`root`" refers either to game root (install) folder or the `ro
         <tr>
             <th colspan="2"></th>
             <th colspan="2">USVFS support</th>
-            <th><a href="https://kezyma.gitdub.io/?p=rootbuilder">RootBuilder</a></th>
+            <th><a href="https://kezyma.github.io/?p=rootbuilder">RootBuilder</a></th>
         </tr>
         <tr>
             <th>Mod type / framework</th>
