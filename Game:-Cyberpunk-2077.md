@@ -12,13 +12,15 @@ Earlier versions with CET &leq; 1.26 are **not** compatible!
 An update to MOs Cyberpunk support plugin is work in progress:  
 Cyberpunk support plugin with auto mod installation etc: [Pull request #105](../pull/105)
 
-A test release for MOD Organizer 2.5 beta 12 can be downloaded here: [Cyberpunk support plugin v2.0 Test release](/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-plugin-v2.0-pre)
+A test release for MOD Organizer 2.5 beta 12+ can be downloaded here: [Cyberpunk support plugin v2.0 Test release](/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-plugin-v2.0-pre)
 
-See [Framework installation](#framework-installation) below for the correct setup.
+See [Framework installation](#framework-installation) or use the [RootBuilder config](#rootbuilder-config) below for the correct setup.
 
 ## Details
 
-In the following "`root`" refers either to game root (install) folder or the `root` folder in mods when using [RootBuilder](https://kezyma.github.io/?p=rootbuilder).
+In the following "`root`" refers either:
+- the game install root folder, or
+- the `root` (virtual) folder of mods when using [RootBuilder](https://kezyma.github.io/?p=rootbuilder).
 
 
 ### Compatiblity of mods / frameworks
@@ -106,7 +108,7 @@ root/
 ├── bin/x64/winmm.dll
 └── red4ext/RED4ext.dll
 ```
-RED4ext mods can then be installed normally in MO2 and work with USVFS (`red4ext/plugins/*`)
+RED4ext dependent mods can then be installed normally in MO2 and work with USVFS (`red4ext/plugins/*`)
 
 Cyberpunk v2.01, **CET** &ge;1.27:
 Install CET framework itself into `root`, like this:
@@ -122,10 +124,10 @@ root/
     ├── global.ini
     └── version.dll
 ```
-CET mods can then be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/*`)
+CET dependent mods can then be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/*`)
 
 ### RootBuilder config
-You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the files from mod folder `root` into game install dir:
+You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the files from (virtual) mod folder `root` (the frameworks) automatically into game install dir, to keep it clean:
   - Mode: `Links` or `Copy`
     - `USVFS` and `USVFS + Links` do **not** work!
     - `Links` = hard links only mode is available with RootBuilder &ge;4.5  
@@ -134,13 +136,12 @@ You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / har
   - Check `Backup`, `Cache`, `Autobuild` and `Redirect`
 
 ### Workaround for Cyberpunk v1.x, CET &le;1.26:
-CET v1.26 is **not** compatible with USVFS!
+CET v1.26 and below are **not** compatible with USVFS!
 
 If you still want to use MO, you can try the following:
-Put at least all files from CET framework and CET mods in `root`.  
+Put at least all files from CET framework **and** all CET dependent mods in `root`.  
 If that does not work, last resort is to put everything into `root`, except for `archive` mods (biggest files).  
-You can use the same RootBuilder config as above.
-
+You an use the same RootBuilder config as above.
 
 ## Version Changelog:
 
