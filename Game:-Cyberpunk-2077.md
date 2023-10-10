@@ -143,6 +143,35 @@ Put at least all files from CET framework **and** all CET dependent mods in `roo
 If that does not work, last resort is to put everything into `root`, except for `archive` mods (biggest files).  
 You an use the same RootBuilder config as above.
 
+***
+
+## FAQ & Troubleshooting
+- `overwrite` contains files written after game launch, including mod settings
+- A virtual `root` folder in Data view is normal for compatibility with RootBuilder
+- Always start with a clean Cyberpunk folder before using RootBuilder's backup option.
+  - Backup is build on first game launch with above settings
+  - Backups are stored in `MO/plugins/data/RootBuilder`
+
+To reset the game folder and MO if something goes wrong:
+
+**Without RootBuilder:**
+1. delete all CET & RED4ext files (after backup), including both `red4ext` and `bin/x64/plugins` folders with contents
+2. make sure Cyberpunk starts without MO (otherwise [see below](#cyberpunk-does-not-start))
+3. install fresh CET & RED4ext again into game folder (not via MO)
+4. clear `overwrite` (backup any mod settings etc. you want to keep beforehand)
+5. (reset mods and their config by reinstalling and replacing them)
+
+**With RootBuilder:**
+1. select `Clear` from `Tools/[Tool Plugins]/Root Builder/Clear` to restore game folder (writes changed files to `overwrite/root`)
+2. check that the game folder is actually clean (from framewoks, too) and test if it starts without MO (otherwise [see below](#cyberpunk-does-not-start))
+3. open RootBuilder menu, `Delete Backup` and `Cache`, double check exclusions and create the `Backup` again
+4. clear `overwrite`, but backup any mod settings etc. you want to keep beforehand
+5. (reset mods and their config by reinstalling and replacing them)
+
+
+<a id="cyberpunk-does-not-start"></a>If Cyberpunk does not start without MO after cleaning (steps above):
+  - restore the original `r6/cache/final.redscript` from either `final.redscript.bk` (can be in `overwrite`) or by verifying game files
+
 ## Version Changelog:
 
 - MO v2.4.0: Added initial plugin
