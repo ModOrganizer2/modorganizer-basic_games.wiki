@@ -132,7 +132,7 @@ You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / har
     - `USVFS` and `USVFS + Links` do **not** work!
     - `Links` = hard links only mode is available with RootBuilder &ge;4.5  
     - hard links do not consume extra space on disk, but work only on same drive
-  - Exclusions: `archive/pc/content,setup_redlauncher.exe,tools`
+  - Exclusions: `archive,tools,setup_redlauncher.exe`
   - Check `Backup`, `Cache`, `Autobuild` and `Redirect`
 
 ### Workaround for Cyberpunk v1.x, CET &le;1.26:
