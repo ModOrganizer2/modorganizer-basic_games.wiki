@@ -12,7 +12,7 @@ Earlier versions with CET &leq; 1.26 are **not** compatible!
 An update to MOs Cyberpunk support plugin is work in progress:  
 Cyberpunk support plugin with auto mod installation etc: [Pull request #105](../pull/105)
 
-A test release for MOD Organizer 2.5 beta 12+ can be downloaded here: [Cyberpunk support plugin v2.0 Test release](/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-plugin-v2.0-pre)
+A test release for MOD Organizer 2.5 beta 12+ can be downloaded here: [Cyberpunk support plugin v2.1 Test release](https://github.com/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-plugin-v2.1)
 
 See [Framework installation](#framework-installation) or use the [RootBuilder config](#rootbuilder-config) below for the correct setup.
 
