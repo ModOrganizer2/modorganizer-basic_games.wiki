@@ -146,6 +146,11 @@ You an use the same RootBuilder config as above.
 ***
 
 ## FAQ & Troubleshooting
+### Mod specific
+- Load order / priority in MO can be relevant for some mods (besides the obvious file conflicts/overwrites):
+  E.g.: presets for [Appearance Menu Mod](https://www.nexusmods.com/cyberpunk2077/mods/790) need to be loaded first (with lower priority, like `preset: 0,  AMM: 1`)
+
+### General
 - `overwrite` contains files written after game launch, including mod settings
 - A virtual `root` folder in Data view is normal for compatibility with RootBuilder
 - Always start with a clean Cyberpunk folder before using RootBuilder's backup option.
