@@ -1,6 +1,7 @@
 [PCGamingWiki](https://www.pcgamingwiki.com/wiki/Cyberpunk_2077)
 
-A Cyberpunk plugin update ([PR](https://github.com/ModOrganizer2/modorganizer-basic_games/pull/105)) will be included in next MO 2.5 beta 14, or can be [downloaded for beta 13](https://github.com/ZashIn/modorganizer-basic_games/releases):
+A Cyberpunk plugin update ([PR](https://github.com/ModOrganizer2/modorganizer-basic_games/pull/105)) is included in MO 2.5 beta 14.
+
 
 ## Requirements
 - Only Cyber Engine Tweaks (CET) v1.27+ for Cyberpunk v2.01+ is compatible with MO!
@@ -8,9 +9,10 @@ A Cyberpunk plugin update ([PR](https://github.com/ModOrganizer2/modorganizer-ba
 - CET and RED4ext frameworks (not the dependent mods) need to be copied into game root.  
   Optionally, this can be automated via [RootBuilder](https://kezyma.github.io/?p=rootbuilder) (will get preconfigured if installed).
   Without RootBuilder, see [Framework Installation](#framework-installation) below for details.
-- REDmod will be automatically deployed when needed before game launch
+- REDmod will be automatically deployed when needed before game launch (with MOs load order).
 
 If you encounter any problems, refer to [FAQ & Troubleshooting](#faq--troubleshooting).
+
 
 ## Features
 - [x] Auto mod installation (`ModDataChecker`) of all mods (see [table below](#compatiblity-of-mods--frameworks))
@@ -18,7 +20,9 @@ If you encounter any problems, refer to [FAQ & Troubleshooting](#faq--troublesho
 - [x] Savegame preview & metadata
 - [x] REDMod: auto deployment before game launch (only when needed)
 - [x] Enforce MOs load for `.archive` (`archive/pc/mod/modlist.txt`) and REDmod (`-modlist`)
+      Only REDmod load order is enabled by default (see [Plugin Settings](#plugin-settings) below)
 - [x] Optional [RootBuilder](https://kezyma.github.io/?p=rootbuilder) default config for CET & RED4ext framework `root` auto install
+
 
 ### Compatiblity of mods / frameworks
 Here is an overview of the mod / framework support as of MO 2.5 beta 14 (Cyberpunk game plugin v2.2) and the compatibility with MOs virtual file system USVFS:
@@ -80,7 +84,6 @@ Here is an overview of the mod / framework support as of MO 2.5 beta 14 (Cyberpu
 - [RootBuilder](https://kezyma.github.io/?p=rootbuilder) can be used to automate hard linking / coping `root` files into game dir (only frameworks RED4ext and CET, no mods)
 
 
-
 ### Framework installation
 
 Manual installation without RootBuilder
@@ -113,6 +116,7 @@ root/
 
 CET dependent mods can then be installed normally in MO2 and work with USVFS (`bin/x64/plugins/cyber_engine_tweaks/mods/*`)
 
+
 ### RootBuilder config
 
 You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the framework files from virtual folder `root` automatically into game install dir, to keep it clean.
@@ -129,6 +133,16 @@ The following settings will be preconfigured if RootBuilder is installed (`Tools
 Delete Backup and Cache when updating Cyberpunk!
 
 
+## Plugin Settings
+Under Settings / Plugins / Cyberpunk 2077 Support Plugin:
+- `skipStartScreen=True`: Skips the "Breaching..." start screen on game launch by adding `-skipStartScreen` to Cyberpunk command line args
+- `enforce_archive_load_order=False`: Enforce the MOs load order of archive files (via `archive/pc/mod/modlist.txt`, generated in overwrite). Disabled by default to load archives alphabetically.
+- `enforce_redmod_load_order=True`: Enforce the MOs load order for REDmods on deployment  
+  (via `redMod.exe deploy -modlist=r6/cache/modded/MO_REDmod_load_order.txt`, generated in overwrite)
+- `auto_deploy_redmod=True`: Deploy REDmod before game launch if necessary. You can use the alternative executable with "... skip REDmod deploy" to not load REDmods at all, too.
+- `configure_RootBuilde=True`: Configures RootBuilder for Cyberpunk if installed and enabled (only once per instance, will be toggled off)
+
+
 ## FAQ & Troubleshooting
 
 ### Mod specific
@@ -143,12 +157,10 @@ Delete Backup and Cache when updating Cyberpunk!
 - Always start with a clean Cyberpunk folder before using RootBuilder's backup option.
   - Backup is build on first game launch with above settings
   - Backups are stored in `MO/plugins/data/RootBuilder`
-- REDmod auto deployment and load order sync can be toggled under Settings / Plugins / Cyberpunk
 
 To reset the game folder and MO if anything goes wrong:
 
 **Without RootBuilder:**
-
 
 1. delete all CET & RED4ext framework files (after backup), including both `red4ext` and `bin/x64/plugins` folders
 2. make sure Cyberpunk starts without MO (otherwise [see below](#cyberpunk-does-not-start))
@@ -157,7 +169,6 @@ To reset the game folder and MO if anything goes wrong:
 5. (reset mods and their config by reinstalling and replacing them)
 
 **With RootBuilder:**
-
 
 1. if your game folder is not clear: select `Clear` from `Tools/[Tool Plugins]/Root Builder/Clear` to restore game folder (writes changed files to `overwrite/root`)
 2. check that the game folder is actually clean (from framewoks, too) and test if it starts without MO (otherwise [see below](#cyberpunk-does-not-start))
@@ -169,6 +180,7 @@ To reset the game folder and MO if anything goes wrong:
 
 - restore the original `r6/cache/final.redscript` from either `final.redscript.bk` (can be in `overwrite`) or by verifying game files
 
+
 ## Version Changelog:
 
 - MO v2.4.0: Added initial plugin
@@ -177,5 +189,5 @@ To reset the game folder and MO if anything goes wrong:
   - Profile specific config (`.ini`) and savegames
   - Savegame preview & metadata
   - RedMod: auto deployment before game launch
-  - MOs load order is enforced for `.archive` (`modlist.txt`) and REDmod (`-modlist`)
+  - MOs load order is enforced for REDmod (`-modlist`) and optional for `.archive` (`modlist.txt`)
   - [RootBuilder](https://kezyma.github.io/?p=rootbuilder) default config for CET & RED4ext framework `root` auto install
