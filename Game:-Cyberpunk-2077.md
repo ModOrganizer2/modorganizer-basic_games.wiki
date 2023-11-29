@@ -127,6 +127,16 @@ Here is an overview of the mod / framework support as of MO 2.5 beta 14 (Cyberpu
 
 ## Config
 
+### Plugin Settings
+Under Settings / Plugins / Cyberpunk 2077 Support Plugin:
+- `skipStartScreen=True`: Skips the "Breaching..." start screen on game launch by adding `-skipStartScreen` to Cyberpunk command line args
+- `enforce_archive_load_order=False`: Enforce the MOs load order of archive files (via `archive/pc/mod/modlist.txt`, generated in overwrite). Disabled by default to load archives alphabetically.
+- `enforce_redmod_load_order=True`: Enforce the MOs load order for REDmods on deployment  
+  (via `redMod.exe deploy -modlist=r6/cache/modded/MO_REDmod_load_order.txt`, generated in overwrite)
+- `auto_deploy_redmod=True`: Deploy REDmod before game launch if necessary. You can use the alternative executable with "... skip REDmod deploy" to not load REDmods at all, too.
+- `configure_RootBuilde=True`: Configures RootBuilder for Cyberpunk if installed and enabled (only once per instance, will be toggled off)
+- `clear_cache_after_game_update`: clear `overwrite/r6/cache/*` when a new installed game version is detected (before game launch)
+
 ### RootBuilder config
 You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the framework files from virtual folder `root` automatically into game install dir, to keep it clean.
 
@@ -138,16 +148,6 @@ The following settings will be preconfigured if RootBuilder is installed (`Tools
   - hard links do not consume extra space on disk, but work only on the same drive (as portable MO or `C:/.../AppData`)
 - Exclusions: `archive,tools,setup_redlauncher.exe`
 - Check `Backup`, `Cache`, `Autobuild`
-
-### Plugin Settings
-Under Settings / Plugins / Cyberpunk 2077 Support Plugin:
-- `skipStartScreen=True`: Skips the "Breaching..." start screen on game launch by adding `-skipStartScreen` to Cyberpunk command line args
-- `enforce_archive_load_order=False`: Enforce the MOs load order of archive files (via `archive/pc/mod/modlist.txt`, generated in overwrite). Disabled by default to load archives alphabetically.
-- `enforce_redmod_load_order=True`: Enforce the MOs load order for REDmods on deployment  
-  (via `redMod.exe deploy -modlist=r6/cache/modded/MO_REDmod_load_order.txt`, generated in overwrite)
-- `auto_deploy_redmod=True`: Deploy REDmod before game launch if necessary. You can use the alternative executable with "... skip REDmod deploy" to not load REDmods at all, too.
-- `configure_RootBuilde=True`: Configures RootBuilder for Cyberpunk if installed and enabled (only once per instance, will be toggled off)
-- `clear_cache_after_game_update`: clear `overwrite/r6/cache/*` when a new installed game version is detected (before game launch)
 
 
 ## FAQ & Troubleshooting
