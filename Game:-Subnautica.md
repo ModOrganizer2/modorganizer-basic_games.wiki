@@ -1,4 +1,4 @@
-[PCGamingWiki](https://www.pcgamingwiki.com/wiki/Subnautica)
+PCGamingWiki: [Subnautica](https://www.pcgamingwiki.com/wiki/Subnautica) / [Subnautica: Below Zero](https://www.pcgamingwiki.com/wiki/Subnautica:_Below_Zero)
 
 ## FAQ
 - Error with missing `.../doorstop_config.ini` (No such file or directory): fixed in MO v2.5.  
