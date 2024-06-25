@@ -125,17 +125,44 @@ Here is an overview of the mod / framework support as of MO 2.5 beta 14 (Cyberpu
 - [RootBuilder](https://kezyma.github.io/?p=rootbuilder) can be used to automate hard linking / coping `root` files into game dir (only frameworks RED4ext and CET, no mods)
 
 
+## Load order
+With the following example mod list in MO, the load order is determined as follows:
+```
+modB (priority 1)  with archive/pc/mod/B.archive
+modA (priority 2)  with archive/pc/mod/A.archive
+modC (priority 3)  with archive/pc/mod/C.archive
+```
+- `A > B > C` (default):  
+  In Cyberpunk, by default the load order of all `.archive` files and REDmod folders is [alphabetically](https://wiki.redmodding.org/cyberpunk-2077-modding/for-mod-users/users-modding-cyberpunk-2077/load-order), as named by mod authors.
+  The first loaded `.archive` file / mod modifying a game file wins a conflict in CP (in contrast to Skyrim, where esps can overwrite each other), i.e. `A.archive` wins over `B.archive` and `C.archive`.
+- `B > A > C` with `enforce_archive_load_order = true`:  
+  A custom `.archive` load order can be specified with a file `archive/pc/mod/modlist.txt`, which can be generated optionally (setting `enforce_archive_load_order = true`) by MO in `overwrite` before game launch (changing load order to `B > A > C`).
+  For backwards compatibility (MO <2.5.2), this is top to buttom (lowest priority wins).
+- `C > A > B` with `reverse_archive_load_order = true`:  
+  (MO v2.5.2+) You can set `reverse_archive_load_order = true` to change the load order to match the direct file conflict resolution (botton to top, highest priority wins).
+
+The load order of multiple `.archive` files within a single mod is still always alphabetically (as provided by mod authors), independent of the settings.
+
+For REDmod, MO passes the load order by default to the precompiler `redmod.exe`. The order can also be reversed via `reverse_redmod_load_order=true`, see [Settings](#plugin-settings) below.
+
+Please note, that **direct file conflicts** (same file name) are displayed directly in MOs mod list and here the highest priority always wins.
+
 ## Config
 
 ### Plugin Settings
-Under Settings / Plugins / Cyberpunk 2077 Support Plugin:
-- `skipStartScreen=True`: Skips the "Breaching..." start screen on game launch by adding `-skipStartScreen` to Cyberpunk command line args
-- `enforce_archive_load_order=False`: Enforce the MOs load order of archive files (via `archive/pc/mod/modlist.txt`, generated in overwrite). Disabled by default to load archives alphabetically.
-- `enforce_redmod_load_order=True`: Enforce the MOs load order for REDmods on deployment  
-  (via `redMod.exe deploy -modlist=r6/cache/modded/MO_REDmod_load_order.txt`, generated in overwrite)
-- `auto_deploy_redmod=True`: Deploy REDmod before game launch if necessary. You can use the alternative executable with "... skip REDmod deploy" to not load REDmods at all, too.
-- `configure_RootBuilde=True`: Configures RootBuilder for Cyberpunk if installed and enabled (only once per instance, will be toggled off)
-- `clear_cache_after_game_update`: clear `overwrite/r6/cache/*` when a new installed game version is detected (before game launch)
+Under `Tools/Settings/Plugins/Cyberpunk 2077 Support Plugin`:
+- `auto_deploy_redmod` (default: `true`): deploy REDmod before game launch if necessary. You can use the alternative executable with "... skip REDmod deploy" to not load REDmods at all, too.
+- `clear_cache_after_game_update` (default: `true`): clear `overwrite/r6/cache/*` when a new installed game version is detected (before game launch)
+- `configure_RootBuilde` (default: `true`): Configures RootBuilder for Cyberpunk if installed and enabled (only once per instance, will be toggled off)
+- `enforce_archive_load_order` (default: `false`): enforce MOs mod load order via generated `overwrite/archive/pc/mod/modlist.txt`.
+  Disabled by default to load archives alphabetically (`A > B > C`).
+- `enforce_redmod_load_order` (default: `true`): enforce the MOs load order for REDmods on deployment
+  (via `redMod.exe deploy -modlist=`overwrite/r6/cache/modded/MO_REDmod_load_order.txt`)
+- `reverse_archive_load_order`: reverse MOs load order in generated `modlist.txt`
+  - `false` (default): first / lowest priority mod in MO wins a conflict (`B > A > C`, see [Load order](#load-order))
+  - `true`: last / highest priority mod in MO wins a conflict (`C > A > B`, see [Load order](#load-order))
+- `reverse_redmod_load_order` (default: `false`): reverse the generated redmod list.
+- `skipStartScreen` (default: `false`): Skips the "Breaching..." start screen on game launch by adding `-skipStartScreen` to Cyberpunk command line args (can also skip loading of GOG rewards) 
 
 ### RootBuilder config
 You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / hard link the framework files from virtual folder `root` automatically into game install dir, to keep it clean.
@@ -200,3 +227,4 @@ To reset the game folder and MO if anything goes wrong:
   - MOs load order is enforced for REDmod (`-modlist`) and optional for `.archive` (`modlist.txt`)
   - [RootBuilder](https://kezyma.github.io/?p=rootbuilder) default config for CET & RED4ext framework `root` auto install
 - MO v2.5.0 RC2 (plugin v2.2.3): Clear `overwrite/r6/cache` if a Cyberpunk version change is detected
+- MO v2.5.2 (plugin v2.3): add option to reverse archive and redmod load order
