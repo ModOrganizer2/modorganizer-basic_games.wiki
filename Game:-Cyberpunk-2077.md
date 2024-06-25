@@ -193,6 +193,9 @@ The following settings will be preconfigured if RootBuilder is installed (`Tools
   - Backups are stored in `MO/plugins/data/RootBuilder`
   - Any manual game file additions/changes (except for a [game update](#cyberpunk-game-updates)) will end up in `overwrite/root`, unless RootBuilders Backup & Cache are deleted before next launch / build (see [below](#reset-with-rootbuilder)).
 
+### GOG rewards
+GOG rewards are only loaded with the "Breaching..." start screen, which MO might skip. Remove the `-skipStartScreen` argument from the configured executables and start the game at least once with the breaching start screen to get the GOG rewards.
+
 ### Reset game folder
 To reset the game folder and MO if anything goes wrong:
 
