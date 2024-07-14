@@ -179,6 +179,9 @@ The following settings will be preconfigured if RootBuilder is installed (`Tools
 
 ## FAQ & Troubleshooting
 
+### MO 2.5.2
+RootBuilder's link mode (v4.5 - 5.0.4) [does currently not work](https://github.com/Kezyma/ModOrganizer-Plugins/issues/36) with MO 2.5.2 (Python 3.12). Use copy mode as a fallback until the next RB version is released.
+
 ### Mod specific
 - Load order / priority in MO can be relevant for some mods (besides the obvious file conflicts/overwrites):
   E.g.: presets for [Appearance Menu Mod](https://www.nexusmods.com/cyberpunk2077/mods/790) need to be loaded first (with lower priority, like `preset: 0,  AMM: 1`)
