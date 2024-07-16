@@ -221,6 +221,21 @@ To reset the game folder and MO if anything goes wrong:
 
 - restore the original `r6/cache/final.redscript` from either `final.redscript.bk` (can be in `overwrite`) or by verifying game files
 
+## Dev notes
+### Mod file structures
+Mods dependencies (requirements), which can be identified by their mod files:
+- [REDmod](https://www.cyberpunk.net/en/modding-support): `mods/*/info.json`
+- [CET](https://www.nexusmods.com/cyberpunk2077/mods/107): `bin/x64/plugins/cyber_engine_tweaks/mods/*` (`*.lua`)
+  - [Native Settings UI](https://www.nexusmods.com/cyberpunk2077/mods/3518): `*.lua` containing `GetMod("nativeSettings")`
+  - [Appearance Menu Mod](https://www.nexusmods.com/cyberpunk2077/mods/790) ([Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780)): `.../Appearance Menu Mod/Collabs/*`
+- [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511): `r6/scripts/**/*.reds`
+  - [ModSettings](https://www.nexusmods.com/cyberpunk2077/mods/4885) ([ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198), [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380)): `*.reds` containing `@runtimeProperty("ModSettings.`
+- [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380): `red4ext/plugins/*`
+  - [Input Loader](https://www.nexusmods.com/cyberpunk2077/mods/4575): `r6/input/*.xml`
+  - [ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198): `*.xl`
+  - [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197): `r6/tweaks/*` with `*.y[a]ml`, `*.tweak` (scripting extension is probably not easy to detect)
+  - ~~[Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780): not possible!~~
+
 
 ## Version Changelog:
 
