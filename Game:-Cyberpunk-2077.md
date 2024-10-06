@@ -236,6 +236,16 @@ Mods dependencies (requirements), which can be identified by their mod files:
   - [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197): `r6/tweaks/*` with `*.y[a]ml`, `*.tweak` (scripting extension is probably not easy to detect)
   - ~~[Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780): not possible!~~
 
+### Force load libraries
+CET and RED4ext seem to work now (since Cyberpunk ~2.12) also with force load libraries (instead of RootBuilder):
+- `Cyberpunk2077.exe`: `version.dll`
+- `Cyberpunk2077.exe`: `winmm.dll`
+
+#### CrashReporter
+When Cyberpunk crashes with CET installed using a forced loaded library, CrashReporter throws an error (crashes itself), since it cannot resolve `version.dll` through the VFS - can be tested with CET command `GetPlayer():Dispose()`, see [PR #163](https://github.com/ModOrganizer2/modorganizer-basic_games/pull/163#issuecomment-2380084949).
+
+It works normally if installing CET manually in the game directory.
+
 
 ## Version Changelog:
 
