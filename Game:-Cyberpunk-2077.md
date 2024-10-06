@@ -169,7 +169,7 @@ You can use [RootBuilder](https://kezyma.github.io/?p=rootbuilder) to copy / har
 
 The following settings will be preconfigured if RootBuilder is installed (`Tools/[Tool Plugins]/Root Builder/`):
 
-- Mode: `Links` (`Copy` works, too)
+- Mode: `Copy` (`Links` works with [RB 5.0.5](https://github.com/Kezyma/ModOrganizer-Plugins/releases/tag/rootbuilder) again)
   - `USVFS` and `USVFS + Links` do **not** work!
   - `Links` = hard links only mode is available with RootBuilder ≥4.5
   - hard links do not consume extra space on disk, but work only on the same drive (as portable MO or `C:/.../AppData`)
@@ -180,7 +180,7 @@ The following settings will be preconfigured if RootBuilder is installed (`Tools
 ## FAQ & Troubleshooting
 
 ### MO 2.5.2
-RootBuilder's link mode (v4.5 - 5.0.4) [does currently not work](https://github.com/Kezyma/ModOrganizer-Plugins/issues/36) with MO 2.5.2 (Python 3.12). Use copy mode as a fallback until the next RB version is released.
+RootBuilder's link mode (v4.5 - 5.0.4) [has a bug](https://github.com/Kezyma/ModOrganizer-Plugins/issues/36) with MO 2.5.2 (Python 3.12). Update to [RootBuilder 5.0.5+](https://github.com/Kezyma/ModOrganizer-Plugins/releases/tag/rootbuilder) or use copy mode as a fallback.
 
 ### Mod specific
 - Load order / priority in MO can be relevant for some mods (besides the obvious file conflicts/overwrites):
