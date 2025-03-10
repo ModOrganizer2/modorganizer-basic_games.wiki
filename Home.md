@@ -47,3 +47,4 @@ Game List:
 * [Vampire: The Masquerade - Bloodlines](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Vampire:-The-Masquerade-%E2%80%90-Bloodlines)
 * [X-Plane 11](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-X%E2%80%90Plane-11)
 * [Zeus + Poseidon](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Zeus%EF%BC%8BPoseidon)
+* [Pacific Drive](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Pacific-Drive)
