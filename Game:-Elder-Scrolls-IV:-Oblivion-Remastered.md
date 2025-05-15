@@ -45,6 +45,6 @@ UE4SS requires some specific setup to work correctly. Using the default DLL inje
 Example:
 ![image](https://github.com/user-attachments/assets/4de2c1c6-c54f-46fc-8a47-af6cc1572d09)
 
-Pay close attention to this example. The left-hand EXE should not include a path. The right-hand DLL should either be an absolute path (the full drive path to the DLL in the game directory) or relative to the game EXE (which means NO extra path components in this case).
+Pay close attention to this example. The left-hand EXE should not include a path. The right-hand DLL should either be an absolute path (the full drive path to the DLL in the game directory) or relative to the working directory of the executable. When in doubt, use the absolute path.
 
 This should be applied to **any** executable which runs the game (OBSE and so on). (Although the DLL should apply specifically to the game EXE, not the OBSE loader or anything else. You need to inject the UE4SS code into the game, not some random tool.)
