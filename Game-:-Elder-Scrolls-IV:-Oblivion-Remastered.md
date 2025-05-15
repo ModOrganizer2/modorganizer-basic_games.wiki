@@ -19,7 +19,7 @@ This plugin is currently a work in progress and details may change as the moddin
 ## Basic Mod Installation
 A lot of work has been done to try to evaluate the contents of mod archives to figure out what types of mods they contain. Generally speaking, mods should be parsed out in to one of five directories: `Data`, `Paks`, `UE4SS`, `Movies`, and `OBSE`. The plugin also recognizes `Root` as a valid mod directory, for [Root Builder](https://www.nexusmods.com/skyrimspecialedition/mods/31720) users. This should be done automatically in the vast majority of cases, though sometimes empty directories do get leftover. Clean them as you wish.
 
-| Directory | Path                                                             |
+| Directory | Virtual Mapped Path                                              |
 | --------- | ---------------------------------------------------------------- |
 | Data      | Oblivion Remastered\OblivionRemastered\Content\Dev\ObvData\Data  |
 | UE4SS     | Oblivion Remastered\OblivionRemastered\Binaries\Win64\ue4ss\Mods |
@@ -27,7 +27,7 @@ A lot of work has been done to try to evaluate the contents of mod archives to f
 | OBSE      | Oblivion Remastered\OblivionRemastered\Binaries\Win64\OBSE       |
 | Movies    | Oblivion Remastered\OblivionRemastered\Content\Dev\Movies        |
 
-Some mods may be packaged with FOMOD installers. If these have a MO2 install option, great, but be aware many may install files with the base game directory. These files will need to be moved to the appropriate location for USVFS to work.
+Some mods may be packaged with FOMOD installers. If these have a MO2 install option, great, but be aware many may install files relative to the base game directory. These files will need to be moved to the appropriate location (see above) for USVFS to work.
 
 Utilities like MagicLoader must be installed manually or via Root Builder
 
