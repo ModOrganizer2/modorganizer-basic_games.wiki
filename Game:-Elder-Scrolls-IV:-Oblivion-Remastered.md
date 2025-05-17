@@ -40,7 +40,13 @@ If you are unfamiliar with Root Builder, these files must be installed under a `
 
 
 ## UE4SS Setup
-UE4SS requires some specific setup to work correctly. Using the default DLL injection method with `dwmapi.dll` will not work properly with USVFS. A workaround is to rename this DLL and set it up to force-load via MO2's executables settings.
+UE4SS requires some specific setup to work correctly. Using the default DLL injection method with `dwmapi.dll` will not work properly with USVFS. There are two methods to allow UE4SS mods to work with the VFS. The OBSE plugin is the simpler of the two.
+
+### OBSE Loader
+Simply install the [OBSE UE4SS Loader](https://www.nexusmods.com/oblivionremastered/mods/3421) plugin and delete the default `dwmapi.dll` loader in base UE4SS.
+
+### Force Load Libraries
+A workaround is to rename the `dwmapi.dll` and set it up to force-load via MO2's executables settings.
 
 Example:
 ![image](https://github.com/user-attachments/assets/4de2c1c6-c54f-46fc-8a47-af6cc1572d09)
