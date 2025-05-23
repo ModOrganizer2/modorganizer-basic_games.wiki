@@ -12,6 +12,7 @@ This plugin is currently a work in progress and details may change as the moddin
 * Plugin-list (ESP/ESM) sorting and management
   - LOOT auto-sort functionality included
 * UE4SS Mod sorting and management
+* `Paks\~mods` load order management
 * Movie replacers (in the Content 'Movies' directory)
 * Mod content detection and filtering
 * Robust basic installer data checking
