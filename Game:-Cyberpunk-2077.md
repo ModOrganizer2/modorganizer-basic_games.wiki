@@ -11,7 +11,7 @@ If you encounter any problems, refer to [FAQ & Troubleshooting](#faq--troublesho
 
 ## Requirements
 - Clean Cyberpunk 2077 installation
-- Mod Organizer v2.5.3 for full [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) support (without RootBuilder)
+- Mod Organizer v2.5.3 (plugin v3.0) for full [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) support (without RootBuilder)
 
 ## Features
 - [x] Auto mod installation (`ModDataChecker`) of all mods (see [Mods and frameworks](#mods-and-frameworks))
