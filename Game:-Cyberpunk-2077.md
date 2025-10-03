@@ -3,7 +3,7 @@
 With **Mod Organizer v2.5.3** (plugin v3.0+) all mods should be supported by simply installing them through MO, e.g. by double clicking on them from downloads tab (see [Mods and frameworks](#mods-and-frameworks) for details).  
 A conversion dialog for old mod list with RootBuilder is shown on MO launch.
 
-An Update for **MO v2.5.2** is available from here: [Cyberpunk support plugin v3.0](https://github.com/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-v3.0).
+**Download an Update for MO v2.5.2** is available from here: [Cyberpunk support plugin v3.0](https://github.com/ZashIn/modorganizer-basic_games/releases/tag/cyberpunk-v3.0).
 
 [Overwrite](#overwrite): Please note that Cyberpunk and MO are generating files after/before game launch, which end up in **overwrite**. This is expected behavior!
 
