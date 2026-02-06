@@ -34,6 +34,7 @@ Game List:
 * [Mount & Blade II: Bannerlord](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Mount-&-Blade-II:-Bannerlord)
 * [NieR: Automata](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-NieR:-Automata)
 * [No Man's Sky](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-No-Man's-Sky)
+* [Schedule I](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Schedule-I)
 * [S.T.A.L.K.E.R. Anomaly](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-S.T.A.L.K.E.R.-Anomaly)
 * [Star Wars: Empire At War](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Star-Wars:-Empire-At-War)
 * [Stardew Valley](https://github.com/ModOrganizer2/modorganizer-basic_games/wiki/Game:-Stardew-Valley)
