@@ -157,8 +157,11 @@ CET and RED4ext works now (since Cyberpunk ~2.12) with force load libraries (ins
 - `Cyberpunk2077.exe`: `winmm.dll`
 
 ## Version Changelog:
-
-- MO v2.4.0: Added initial plugin
+- MO v2.5.3 (plugin v3.0):
+  - Removed RootBuilder support, since CET and RED4ext are now fully compatible with MO's USVFS.
+  - Added conversion dialog for old RootBuilder mod lists
+- MO v2.5.2 (plugin v2.3): add option to reverse archive and redmod load order
+- MO v2.5.0 RC2 (plugin v2.2.3): Clear `overwrite/r6/cache` if a Cyberpunk version change is detected
 - MO v2.5.0 beta 14 (plugin v2.2.2): Added support for Cyberpunk 2.01 with CET &geq;1.27
   - Auto mod installation (ModDataChecker)
   - Profile specific config (`.ini`) and savegames
@@ -166,8 +169,4 @@ CET and RED4ext works now (since Cyberpunk ~2.12) with force load libraries (ins
   - RedMod: auto deployment before game launch
   - MOs load order is enforced for REDmod (`-modlist`) and optional for `.archive` (`modlist.txt`)
   - [RootBuilder](https://kezyma.github.io/?p=rootbuilder) default config for CET & RED4ext framework `root` auto install
-- MO v2.5.0 RC2 (plugin v2.2.3): Clear `overwrite/r6/cache` if a Cyberpunk version change is detected
-- MO v2.5.2 (plugin v2.3): add option to reverse archive and redmod load order
-- MO v2.5.3 (plugin v3.0):
-  - Removed RootBuilder support, since CET and RED4ext are now fully compatible with MO's USVFS.
-  - Added conversion dialog for old RootBuilder mod lists
+- MO v2.4.0: Added initial plugin
