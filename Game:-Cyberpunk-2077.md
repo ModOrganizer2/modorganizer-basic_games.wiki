@@ -10,7 +10,7 @@ A conversion dialog for old mod list with RootBuilder is shown on MO launch.
 If you encounter any problems, refer to [FAQ & Troubleshooting](#faq--troubleshooting).
 
 ## Requirements
-- Clean Cyberpunk 2077 installation
+- Clean Cyberpunk 2077 installation: no other files in game folder - do not install MO in game folder either!
 - Mod Organizer v2.5.3 (plugin v3.0) for full [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) support (without RootBuilder)
 
 ## Features
@@ -136,7 +136,8 @@ To reset the game folder and MO if anything goes wrong:
 
 - restore the original `r6/cache/final.redscript` from either `final.redscript.bk` (can be in `overwrite`) or by verifying game files
 
-## Dev notes
+## Developer notes
+These are only notes about mod manager development, not necessary what MO supports or how it is actually implemented!
 ### Mod file structures
 Mods dependencies (requirements), which can be identified by their mod files:
 - [REDmod](https://www.cyberpunk.net/en/modding-support): `mods/*/info.json`
@@ -149,10 +150,9 @@ Mods dependencies (requirements), which can be identified by their mod files:
   - [Input Loader](https://www.nexusmods.com/cyberpunk2077/mods/4575): `r6/input/*.xml`
   - [ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198): `*.xl`
   - [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197): `r6/tweaks/*` with `*.y[a]ml`, `*.tweak` (scripting extension is probably not easy to detect)
-  - ~~[Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780): not possible!~~
 
 ### Force load libraries
-CET and RED4ext seem to work now (since Cyberpunk ~2.12) also with force load libraries (instead of RootBuilder):
+CET and RED4ext works now (since Cyberpunk ~2.12) with force load libraries (instead of RootBuilder):
 - `Cyberpunk2077.exe`: `version.dll`
 - `Cyberpunk2077.exe`: `winmm.dll`
 
